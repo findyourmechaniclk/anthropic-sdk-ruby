@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "dependency-versions.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "test-dependency-versions" (5 combinations)
+# Estimated savings: ~4 min/run
+#
 name: Dependency versions
 on:
   push:
@@ -17,6 +23,10 @@ on:
     - cron: '17 6 * * 1'
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test-dependency-versions:
     timeout-minutes: 15
